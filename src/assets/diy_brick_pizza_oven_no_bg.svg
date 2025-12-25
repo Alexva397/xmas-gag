@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Transparent background (no rect covering the canvas) -->
+  <defs>
+    <linearGradient id="brickShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c96b4b"/>
+      <stop offset="1" stop-color="#a8543a"/>
+    </linearGradient>
+    <linearGradient id="mortarShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6e0d8"/>
+      <stop offset="1" stop-color="#d4cbc1"/>
+    </linearGradient>
+    <linearGradient id="innerShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b2b"/>
+      <stop offset="1" stop-color="#101010"/>
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="65%" r="55%">
+      <stop offset="0" stop-color="#ffd36a" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ff8b2b" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#d83a2f" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feOffset dx="0" dy="8" result="off"/>
+      <feColorMatrix in="off" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.35 0" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Brick pattern -->
+    <pattern id="brickPattern" width="96" height="48" patternUnits="userSpaceOnUse">
+      <rect width="96" height="48" fill="url(#mortarShade)"/>
+      <!-- row 1 bricks -->
+      <rect x="2" y="2" width="44" height="20" rx="3" fill="url(#brickShade)"/>
+      <rect x="50" y="2" width="44" height="20" rx="3" fill="url(#brickShade)"/>
+      <!-- row 2 offset bricks -->
+      <rect x="-22" y="26" width="44" height="20" rx="3" fill="url(#brickShade)"/>
+      <rect x="26" y="26" width="44" height="20" rx="3" fill="url(#brickShade)"/>
+      <rect x="74" y="26" width="44" height="20" rx="3" fill="url(#brickShade)"/>
+
+      <!-- subtle brick seams -->
+      <path d="M2 24 H94" stroke="#cfc6bc" stroke-width="2" opacity="0.6"/>
+      <path d="M48 2 V22" stroke="#cfc6bc" stroke-width="2" opacity="0.55"/>
+      <path d="M24 26 V46" stroke="#cfc6bc" stroke-width="2" opacity="0.55"/>
+      <path d="M72 26 V46" stroke="#cfc6bc" stroke-width="2" opacity="0.55"/>
+    </pattern>
+
+    <!-- A simple arch path for clipping the opening -->
+    <clipPath id="archClip">
+      <path d="M340 610
+               Q512 430 684 610
+               L684 760
+               L340 760 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base slab -->
+  <g filter="url(#softShadow)">
+    <path d="M170 820
+             C210 770 300 740 512 740
+             C724 740 814 770 854 820
+             L854 900
+             C814 940 724 960 512 960
+             C300 960 210 940 170 900 Z"
+          fill="#b8b1a8" opacity="0.95"/>
+    <path d="M190 838
+             C230 802 320 780 512 780
+             C704 780 794 802 834 838"
+          fill="none" stroke="#9c948c" stroke-width="8" opacity="0.6"/>
+  </g>
+
+  <!-- Oven body -->
+  <g filter="url(#softShadow)">
+    <!-- Outer rectangle body with bricks -->
+    <path d="M260 360
+             C260 310 300 270 350 270
+             H674
+             C724 270 764 310 764 360
+             V780
+             H260 Z"
+          fill="url(#brickPattern)"/>
+
+    <!-- Dome / arch top -->
+    <path d="M290 360
+             C320 290 390 240 512 240
+             C634 240 704 290 734 360
+             L734 420
+             C704 350 634 312 512 312
+             C390 312 320 350 290 420 Z"
+          fill="url(#brickPattern)"/>
+
+    <!-- Edge outline -->
+    <path d="M260 360
+             C260 310 300 270 350 270
+             H674
+             C724 270 764 310 764 360
+             V780
+             H260 Z"
+          fill="none" stroke="#6b3a2a" stroke-width="10" opacity="0.9"/>
+
+    <!-- Chimney -->
+    <path d="M640 170
+             H730
+             C750 170 764 184 764 204
+             V320
+             H606
+             V204
+             C606 184 620 170 640 170 Z"
+          fill="url(#brickPattern)"/>
+    <path d="M620 156 H750 V188 H620 Z" fill="#3a3a3a" opacity="0.95"/>
+    <path d="M606 320 H764" stroke="#6b3a2a" stroke-width="10" opacity="0.9"/>
+
+    <!-- Opening (arch) -->
+    <g clip-path="url(#archClip)">
+      <rect x="320" y="440" width="384" height="340" fill="url(#innerShade)"/>
+      <!-- fire glow -->
+      <ellipse cx="512" cy="720" rx="220" ry="120" fill="url(#fireGlow)"/>
+      <!-- simple fire shapes -->
+      <path d="M470 760
+               C430 720 438 680 466 650
+               C472 606 520 604 512 560
+               C560 588 574 624 566 658
+               C594 692 598 728 560 760
+               Z"
+            fill="#ff7a2c" opacity="0.95"/>
+      <path d="M520 770
+               C500 750 500 720 516 700
+               C520 670 548 670 542 642
+               C566 656 574 684 570 706
+               C586 726 584 750 564 770
+               Z"
+            fill="#ffd36a" opacity="0.9"/>
+      <!-- hearth floor -->
+      <rect x="320" y="748" width="384" height="32" fill="#2a2a2a" opacity="0.95"/>
+    </g>
+
+    <!-- Opening outline -->
+    <path d="M340 610
+             Q512 430 684 610
+             L684 760
+             L340 760 Z"
+          fill="none" stroke="#3a2720" stroke-width="14" stroke-linejoin="round"/>
+
+    <!-- Shelf / landing -->
+    <path d="M300 760
+             H724
+             C752 760 774 782 774 810
+             V828
+             H250
+             V810
+             C250 782 272 760 300 760 Z"
+          fill="#bda892" opacity="0.98"/>
+    <path d="M250 810 H774" stroke="#8d7b69" stroke-width="8" opacity="0.65"/>
+
+    <!-- A few decorative bricks -->
+    <g opacity="0.35">
+      <path d="M300 520 H724" stroke="#7a3e2d" stroke-width="6"/>
+      <path d="M300 600 H724" stroke="#7a3e2d" stroke-width="6"/>
+      <path d="M300 680 H724" stroke="#7a3e2d" stroke-width="6"/>
+    </g>
+
+    <!-- DIY touches: small trowel + pizza peel icon on the side -->
+    <g transform="translate(270 520) rotate(-10)">
+      <rect x="0" y="0" width="18" height="120" rx="8" fill="#7a5a3b"/>
+      <path d="M-18 120 H36 L22 170 H-4 Z" fill="#c9c9c9" stroke="#8a8a8a" stroke-width="4"/>
+    </g>
+    <g transform="translate(758 590) rotate(12)">
+      <rect x="0" y="0" width="16" height="120" rx="8" fill="#7a5a3b"/>
+      <path d="M-40 120 H56
+               C70 120 82 132 82 146
+               C82 160 70 172 56 172
+               H-40
+               C-54 172 -66 160 -66 146
+               C-66 132 -54 120 -40 120 Z"
+            fill="#d1d1d1" stroke="#9a9a9a" stroke-width="4"/>
+      <circle cx="10" cy="146" r="18" fill="none" stroke="#b0b0b0" stroke-width="6"/>
+    </g>
+  </g>
+
+  <!-- Small label plate -->
+  <g filter="url(#softShadow)">
+    <path d="M430 330 H594
+             C614 330 630 346 630 366
+             V402
+             C630 422 614 438 594 438
+             H430
+             C410 438 394 422 394 402
+             V366
+             C394 346 410 330 430 330 Z"
+          fill="#2f2f2f" opacity="0.9"/>
+    <text x="512" y="405" text-anchor="middle"
+          font-family="Verdana, Arial, sans-serif" font-size="40"
+          fill="#f0e6dc" letter-spacing="2">DIY OVEN</text>
+  </g>
+</svg>

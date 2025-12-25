@@ -1,0 +1,97 @@
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+  }
+  100% {
+    transform: translateY(100vh) translateX(20px);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Dancing Elf Sprite */
+.sprite-elf {
+  width: 200px;
+  height: 200px;
+  background-image: url('./assets/dancing_elf_spritesheet_1024.svg');
+  background-size: 800px 800px;
+  background-repeat: no-repeat;
+  animation: elfDance 3.2s steps(1) infinite, float 4s ease-in-out infinite;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  margin: 0;
+}
+
+@keyframes elfDance {
+  0% { background-position: 0 0; }
+  6.25% { background-position: -200px 0; }
+  12.5% { background-position: -400px 0; }
+  18.75% { background-position: -600px 0; }
+  25% { background-position: 0 -200px; }
+  31.25% { background-position: -200px -200px; }
+  37.5% { background-position: -400px -200px; }
+  43.75% { background-position: -600px -200px; }
+  50% { background-position: 0 -400px; }
+  56.25% { background-position: -200px -400px; }
+  62.5% { background-position: -400px -400px; }
+  68.75% { background-position: -600px -400px; }
+  75% { background-position: 0 -600px; }
+  81.25% { background-position: -200px -600px; }
+  87.5% { background-position: -400px -600px; }
+  93.75% { background-position: -600px -600px; }
+  100% { background-position: 0 0; }
+}
+
+/* Dancing Santa Sprite */
+.sprite-santa {
+  width: 200px;
+  height: 200px;
+  background-image: url('./assets/dancing_santa_spritesheet_1024.svg');
+  background-size: 800px 800px;
+  background-repeat: no-repeat;
+  animation: santaDance 3.2s steps(1) infinite, float 4s ease-in-out infinite 1.6s;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  margin: 0;
+}
+
+@keyframes santaDance {
+  0% { background-position: 0 0; }
+  6.25% { background-position: -200px 0; }
+  12.5% { background-position: -400px 0; }
+  18.75% { background-position: -600px 0; }
+  25% { background-position: 0 -200px; }
+  31.25% { background-position: -200px -200px; }
+  37.5% { background-position: -400px -200px; }
+  43.75% { background-position: -600px -200px; }
+  50% { background-position: 0 -400px; }
+  56.25% { background-position: -200px -400px; }
+  62.5% { background-position: -400px -400px; }
+  68.75% { background-position: -600px -400px; }
+  75% { background-position: 0 -600px; }
+  81.25% { background-position: -200px -600px; }
+  87.5% { background-position: -400px -600px; }
+  93.75% { background-position: -600px -600px; }
+  100% { background-position: 0 0; }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Fade image edges to blend into background */
+.fade-image {
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 20%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0.4) 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 20%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0.4) 60%, transparent 100%);
+}
+
